@@ -10,6 +10,11 @@ SERVER_DIR = Path(__file__).resolve().parent.parent
 STDERR_LOG = SERVER_DIR / "cron_stderr.log"
 COMMENT = "feedback-project:process-pending-reviews"
 
+USAGE = """Usage (from the Server/ directory):
+    uv run python -m app.cron_manager install [--interval-minutes N]
+    uv run python -m app.cron_manager uninstall
+    uv run python -m app.cron_manager status"""
+
 
 def _uv_bin() -> str:
     uv_bin = shutil.which("uv")
@@ -88,7 +93,7 @@ def status() -> None:
 
 def main() -> None:
     if len(sys.argv) < 2 or sys.argv[1] not in {"install", "uninstall", "status"}:
-        print(__doc__)
+        print(USAGE)
         sys.exit(1)
 
     command = sys.argv[1]
