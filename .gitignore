@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+.env
+
+cron.log*
+cron_stderr.log
+
+supabase/.temp/
+supabase/supabase/
+
+.DS_Store
